@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#15110F">
+  <title>The Cursed Curiosity</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="loading" class="screen">در حال بارگذاری…</div>
+
+  <div id="menu" class="screen" hidden>
+    <h1 dir="ltr">The Cursed Curiosity</h1>
+    <p>اردوگاه جنگل افسون‌شده</p>
+    <button id="btn-continue" class="btn" hidden>ادامهٔ بازی</button>
+    <button id="btn-new" class="btn">بازی تازه</button>
+  </div>
+
+  <div id="hud" hidden>
+    <div class="top">
+      <div class="bars">
+        <div class="bar"><span>سلامت</span><i><b id="health-fill"></b></i><em id="health-num"></em></div>
+        <div class="bar energy"><span>انرژی</span><i><b id="energy-fill"></b></i><em id="energy-num"></em></div>
+      </div>
+      <div class="title" dir="ltr">The Cursed Curiosity</div>
+      <div class="buttons">
+        <button id="btn-pause" class="btn small">توقف</button>
+        <button id="btn-inventory" class="btn small">کوله</button>
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="joystick" aria-label="دستهٔ حرکت"><div id="knob"></div></div>
+    <div class="action">
+      <div id="prompt" hidden></div>
+      <button id="btn-action" class="btn round" disabled>تعامل</button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen" hidden>
+    <h2>بازی متوقف است</h2>
+    <button id="btn-resume" class="btn">ادامه</button>
+    <button id="btn-save" class="btn">ذخیرهٔ بازی</button>
+    <button id="btn-quit" class="btn">ذخیره و رفتن به منو</button>
+    <p id="pause-note"></p>
+  </div>
+
+  <div id="inventory" class="screen" hidden>
+    <h2>کوله</h2>
+    <ul id="items"></ul>
+    <button id="btn-close-inventory" class="btn">بستن</button>
+  </div>
+
+  <div id="rotate">گوشی را افقی بگیرید</div>
+  <div id="error" hidden></div>
+
+  <script>
+    function showError(text) {
+      var box = document.getElementById('error');
+      box.hidden = false;
+      box.textContent = 'خطا: ' + text;
+    }
+    window.addEventListener('error', function (e) {
+      if (e.message) showError(e.message + ' (' + (e.filename || '').split('/').pop() + ':' + e.lineno + ')');
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/systems/SaveSystem.js"></script>
+  <script src="src/systems/InteractionSystem.js"></script>
+  <script src="src/ui/GameUI.js"></script>
+  <script src="src/ui/MobileControls.js"></script>
+  <script src="src/entities/Player.js"></script>
+  <script src="src/scenes/BootScene.js"></script>
+  <script src="src/scenes/MenuScene.js"></script>
+  <script src="src/scenes/ForestScene.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
